@@ -9,6 +9,8 @@ const newTodo = ref('')
 const todos = ref([])
 
 const savedTodos = localStorage.getItem('todos')
+if (savedTodos) {
+}
 
 watch(
 	todos,
