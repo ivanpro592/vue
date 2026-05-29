@@ -1,5 +1,6 @@
 <script setup>
 import TodoItem from './components/TodoItem.vue'
+import Posts from './components/Posts.vue'
 import { useTodos } from './composables/useTodos'
 const {
 	todos,
@@ -26,6 +27,7 @@ const {
 	<button @click="currentFilter = 'all'">all</button>
 	<button @click="currentFilter = 'active'">active</button>
 	<button @click="currentFilter = 'completed'">completed</button>
+	<Posts />
 </template>
 
 <style scoped></style>

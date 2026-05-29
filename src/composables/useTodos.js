@@ -1,14 +1,15 @@
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 
 export function useTodos() {
-	let id = Date.now()
+	onMounted(() => {
+		const savedTodos = localStorage.getItem('todos')
+		if (savedTodos) {
+			todos.value = JSON.parse(savedTodos)
+		}
+	})
 	const newTodo = ref('')
 	const currentFilter = ref('all')
 	const todos = ref([])
-	const savedTodos = localStorage.getItem('todos')
-	if (savedTodos) {
-		todos.value = JSON.parse(savedTodos)
-	}
 	const remainingTasks = computed(() => {
 		return todos.value.filter(t => t.done === false).length
 	})
@@ -40,6 +41,9 @@ export function useTodos() {
 			deep: true,
 		},
 	)
+	// watchEffect(() => {
+	// 	localStorage.setItem('todos', JSON.stringify(todos.value))
+	// })
 	return {
 		todos,
 		currentFilter,
